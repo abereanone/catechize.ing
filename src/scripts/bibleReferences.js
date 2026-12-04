@@ -36,6 +36,22 @@ function formatVerseText(reference, verse) {
   return displayReference ? `${displayReference} - ${verseText}` : verseText;
 }
 
+// A link under the verse to read it in context in the Bible reader at confess.catechize.ing.
+function appendReaderLink(tooltip, normalized) {
+  const m = String(normalized || "").match(/^([1-3]?[a-z]{2,3})\s+(\d+)(?::(\d+))?/);
+  if (!m) {
+    return;
+  }
+  const link = document.createElement("a");
+  link.href = `https://confess.catechize.ing/bible/${m[1]}/${m[2]}${m[3] ? `#verse-${m[3]}` : ""}`;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = "Read in the Bible reader ↗";
+  link.style.cssText =
+    "display:block;margin-top:.4em;font-size:.85em;color:inherit;text-decoration:underline";
+  tooltip.appendChild(link);
+}
+
 function ensureTooltip(element) {
   if (element.__tooltipElement) {
     const tooltip = element.__tooltipElement;
@@ -57,6 +73,11 @@ function ensureTooltip(element) {
       const tooltip = document.createElement("div");
       tooltip.className = "bible-tooltip";
       setVerseText(tooltip, formatVerseText(element.dataset.ref, verse));
+      appendReaderLink(tooltip, normalized);
+      tooltip.addEventListener("mouseenter", () => clearTimeout(hideTimer));
+      tooltip.addEventListener("mouseleave", () => {
+        if (pinnedRef !== element) scheduleHide(element);
+      });
       document.body.appendChild(tooltip);
 
       element.__tooltipElement = tooltip;
@@ -108,8 +129,17 @@ let pinnedRef = null;
 let shownRef = null;
 let lastTouch = 0;
 const touchedRecently = () => Date.now() - lastTouch < 1000;
+// Leaving a reference waits a moment before closing, so the mouse can cross to the link in the box.
+let hideTimer = 0;
+function scheduleHide(element) {
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(() => {
+    if (pinnedRef !== element) hideRef(element);
+  }, 250);
+}
 
 function showRef(element) {
+  clearTimeout(hideTimer);
   if (shownRef && shownRef !== element) {
     hideRef(shownRef);
   }
@@ -150,7 +180,7 @@ function enhanceElement(element) {
     if (!pinnedRef && !touchedRecently()) showRef(element);
   });
   element.addEventListener("mouseleave", () => {
-    if (pinnedRef !== element) hideRef(element);
+    if (pinnedRef !== element) scheduleHide(element);
   });
   element.addEventListener("focus", () => {
     if (!touchedRecently()) showRef(element);
