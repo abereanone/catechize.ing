@@ -37,18 +37,35 @@ function formatVerseText(reference, verse) {
 }
 
 // A link under the verse to read it in context in the Bible reader at confess.catechize.ing.
-function appendReaderLink(tooltip, normalized) {
+// A whole chapter ("Psalm 87", "Romans 8-9") has no verse to show, so its box holds only the link
+// and a click on the reference opens the chapter in the reader.
+const readerBase = "https://confess.catechize.ing/bible/";
+
+function chapterHref(normalized) {
+  const m = String(normalized || "").match(/^([1-3]?[a-z]{2,3})\s+(\d+)(?:-\d+)?$/);
+  return m ? `${readerBase}${m[1]}/${m[2]}` : "";
+}
+
+function appendReaderLink(tooltip, normalized, reference) {
+  const chapter = chapterHref(normalized);
   const m = String(normalized || "").match(/^([1-3]?[a-z]{2,3})\s+(\d+)(?::(\d+))?/);
   if (!m) {
     return;
   }
+  if (chapter) {
+    tooltip.textContent = "";
+  }
   const link = document.createElement("a");
-  link.href = `https://confess.catechize.ing/bible/${m[1]}/${m[2]}${m[3] ? `#verse-${m[3]}` : ""}`;
+  link.href = chapter || `${readerBase}${m[1]}/${m[2]}${m[3] ? `#verse-${m[3]}` : ""}`;
   link.target = "_blank";
   link.rel = "noopener";
-  link.textContent = "Read in the Bible reader ↗";
-  link.style.cssText =
-    "display:block;margin-top:.4em;font-size:.85em;color:inherit;text-decoration:underline";
+  link.textContent = chapter
+    ? `Open ${String(reference || "").trim()} in the Bible reader ↗`
+    : "Read in the Bible reader ↗";
+  link.style.cssText = "display:block;font-size:.85em;color:inherit;text-decoration:underline";
+  if (tooltip.firstChild) {
+    link.style.marginTop = ".4em";
+  }
   tooltip.appendChild(link);
 }
 
@@ -73,7 +90,7 @@ function ensureTooltip(element) {
       const tooltip = document.createElement("div");
       tooltip.className = "bible-tooltip";
       setVerseText(tooltip, formatVerseText(element.dataset.ref, verse));
-      appendReaderLink(tooltip, normalized);
+      appendReaderLink(tooltip, normalized, element.dataset.ref);
       tooltip.addEventListener("mouseenter", () => clearTimeout(hideTimer));
       tooltip.addEventListener("mouseleave", () => {
         if (pinnedRef !== element) scheduleHide(element);
@@ -190,6 +207,12 @@ function enhanceElement(element) {
   });
   element.addEventListener("click", (event) => {
     event.preventDefault();
+    const chapter = chapterHref(normalizeReference(element.dataset.ref));
+    if (chapter) {
+      hideRef(element);
+      window.open(chapter, "_blank", "noopener");
+      return;
+    }
     if (pinnedRef === element) {
       hideRef(element);
     } else {
