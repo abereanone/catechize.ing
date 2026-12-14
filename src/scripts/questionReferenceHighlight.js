@@ -35,6 +35,14 @@ function getScrollTarget(target) {
 }
 
 function revealLongExplanation(target) {
+  // The extra exposition is a <details> box: open it, or the verse inside stays hidden and
+  // the page scrolls to where the closed box would put it.
+  const details = target.closest("details");
+  if (details instanceof HTMLDetailsElement && !details.open) {
+    details.open = true;
+    return true;
+  }
+
   const section = target.closest("[data-long-explanation]");
   const content = target.closest("[data-long-content]");
   const button = section?.querySelector("[data-long-toggle]");
