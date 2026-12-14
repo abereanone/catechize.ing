@@ -1,0 +1,10 @@
+# Cloudflare Pages response headers.
+
+# Astro puts a content hash in every file name under /_astro/, so a changed file
+# gets a new name: safe to keep for a year.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Logos and pictures keep their names when replaced, so only a day.
+/images/*
+  Cache-Control: public, max-age=86400
