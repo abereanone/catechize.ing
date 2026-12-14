@@ -55,145 +55,131 @@ const siteName = siteSettings.branding.siteName;
     <h1>Scripture Index</h1>
     <p>Browse the scripture references cited in proof sections and see which questions use them.</p>
 
-    {
-      bookGroups.length ? (
-        <>
-          <div class="scripture-testament-picker" aria-label="Choose testament">
-            <button
-              type="button"
-              class="scripture-testament-button"
-              data-testament-button
-              data-testament-target="ot"
+    {bookGroups.length ? (
+      <>
+        <div class="scripture-testament-picker" aria-label="Choose testament">
+          <button
+            type="button"
+            class="scripture-testament-button"
+            data-testament-button
+            data-testament-target="ot"
+          >
+            Old Testament
+          </button>
+          <button
+            type="button"
+            class="scripture-testament-button"
+            data-testament-button
+            data-testament-target="nt"
+          >
+            New Testament
+          </button>
+        </div>
+        <label class="scripture-filter">
+          <span class="scripture-filter-label">Filter references</span>
+          <input
+            type="search"
+            class="scripture-filter-input"
+            placeholder="Search references, e.g. Exodus 1 or ex 1"
+            data-scripture-filter
+          />
+        </label>
+        <div class="scripture-testament-panel" data-testament-panel="ot" hidden>
+          <nav class="scripture-book-jump" aria-label="Jump to Old Testament book">
+            {oldTestamentGroups.map((group) => <a
+              href={`#book-${group.bookCode}`}
+              data-scripture-jump-link
+              data-book-code={group.bookCode}
             >
-              Old Testament
-            </button>
-            <button
-              type="button"
-              class="scripture-testament-button"
-              data-testament-button
-              data-testament-target="nt"
+              {group.bookName}
+            </a>)}
+          </nav>
+          <div class="scripture-book-groups" data-scripture-groups="ot">
+            {oldTestamentGroups.map((group) => <section
+              class="scripture-book-group"
+              data-scripture-group
+              data-testament="ot"
+              data-book-code={group.bookCode}
+              data-book-search={group.entries[0].bookSearchText}
+              id={`book-${group.bookCode}`}
             >
-              New Testament
-            </button>
+              <header class="scripture-book-header">
+                <h2>{group.bookName}</h2>
+                <p>
+                  {group.entries.length === 1
+                    ? "1 reference"
+                    : `${group.entries.length} references`}
+                </p>
+              </header>
+              <ul class="scripture-grid">
+                {group.entries.map((entry) => <li data-scripture-item>
+                  <a class="scripture-card card-panel" href={`/scriptures/${entry.slug}`}>
+                    <span class="scripture-reference">{entry.reference}</span>
+                    <span class="scripture-count">
+                      {entry.questionCount === 1
+                        ? "1 question"
+                        : `${entry.questionCount} questions`}
+                    </span>
+                  </a>
+                </li>)}
+              </ul>
+              <p class="scripture-back-top">
+                <a href="#scripture-index-top">Back to top</a>
+              </p>
+            </section>)}
           </div>
-          <label class="scripture-filter">
-            <span class="scripture-filter-label">Filter references</span>
-            <input
-              type="search"
-              class="scripture-filter-input"
-              placeholder="Search references, e.g. Exodus 1 or ex 1"
-              data-scripture-filter
-            />
-          </label>
-          <div class="scripture-testament-panel" data-testament-panel="ot" hidden>
-            <nav class="scripture-book-jump" aria-label="Jump to Old Testament book">
-              {oldTestamentGroups.map((group) => (
-                <a
-                  href={`#book-${group.bookCode}`}
-                  data-scripture-jump-link
-                  data-book-code={group.bookCode}
-                >
-                  {group.bookName}
-                </a>
-              ))}
-            </nav>
-            <div class="scripture-book-groups" data-scripture-groups="ot">
-              {oldTestamentGroups.map((group) => (
-                <section
-                  class="scripture-book-group"
-                  data-scripture-group
-                  data-testament="ot"
-                  data-book-code={group.bookCode}
-                  data-book-search={group.entries[0].bookSearchText}
-                  id={`book-${group.bookCode}`}
-                >
-                  <header class="scripture-book-header">
-                    <h2>{group.bookName}</h2>
-                    <p>
-                      {group.entries.length === 1
-                        ? "1 reference"
-                        : `${group.entries.length} references`}
-                    </p>
-                  </header>
-                  <ul class="scripture-grid">
-                    {group.entries.map((entry) => (
-                      <li data-scripture-item>
-                        <a class="scripture-card card-panel" href={`/scriptures/${entry.slug}`}>
-                          <span class="scripture-reference">{entry.reference}</span>
-                          <span class="scripture-count">
-                            {entry.questionCount === 1
-                              ? "1 question"
-                              : `${entry.questionCount} questions`}
-                          </span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                  <p class="scripture-back-top">
-                    <a href="#scripture-index-top">Back to top</a>
-                  </p>
-                </section>
-              ))}
-            </div>
+        </div>
+        <div class="scripture-testament-panel" data-testament-panel="nt" hidden>
+          <nav class="scripture-book-jump" aria-label="Jump to New Testament book">
+            {newTestamentGroups.map((group) => <a
+              href={`#book-${group.bookCode}`}
+              data-scripture-jump-link
+              data-book-code={group.bookCode}
+            >
+              {group.bookName}
+            </a>)}
+          </nav>
+          <div class="scripture-book-groups" data-scripture-groups="nt">
+            {newTestamentGroups.map((group) => <section
+              class="scripture-book-group"
+              data-scripture-group
+              data-testament="nt"
+              data-book-code={group.bookCode}
+              data-book-search={group.entries[0].bookSearchText}
+              id={`book-${group.bookCode}`}
+            >
+              <header class="scripture-book-header">
+                <h2>{group.bookName}</h2>
+                <p>
+                  {group.entries.length === 1
+                    ? "1 reference"
+                    : `${group.entries.length} references`}
+                </p>
+              </header>
+              <ul class="scripture-grid">
+                {group.entries.map((entry) => <li data-scripture-item>
+                  <a class="scripture-card card-panel" href={`/scriptures/${entry.slug}`}>
+                    <span class="scripture-reference">{entry.reference}</span>
+                    <span class="scripture-count">
+                      {entry.questionCount === 1
+                        ? "1 question"
+                        : `${entry.questionCount} questions`}
+                    </span>
+                  </a>
+                </li>)}
+              </ul>
+              <p class="scripture-back-top">
+                <a href="#scripture-index-top">Back to top</a>
+              </p>
+            </section>)}
           </div>
-          <div class="scripture-testament-panel" data-testament-panel="nt" hidden>
-            <nav class="scripture-book-jump" aria-label="Jump to New Testament book">
-              {newTestamentGroups.map((group) => (
-                <a
-                  href={`#book-${group.bookCode}`}
-                  data-scripture-jump-link
-                  data-book-code={group.bookCode}
-                >
-                  {group.bookName}
-                </a>
-              ))}
-            </nav>
-            <div class="scripture-book-groups" data-scripture-groups="nt">
-              {newTestamentGroups.map((group) => (
-                <section
-                  class="scripture-book-group"
-                  data-scripture-group
-                  data-testament="nt"
-                  data-book-code={group.bookCode}
-                  data-book-search={group.entries[0].bookSearchText}
-                  id={`book-${group.bookCode}`}
-                >
-                  <header class="scripture-book-header">
-                    <h2>{group.bookName}</h2>
-                    <p>
-                      {group.entries.length === 1
-                        ? "1 reference"
-                        : `${group.entries.length} references`}
-                    </p>
-                  </header>
-                  <ul class="scripture-grid">
-                    {group.entries.map((entry) => (
-                      <li data-scripture-item>
-                        <a class="scripture-card card-panel" href={`/scriptures/${entry.slug}`}>
-                          <span class="scripture-reference">{entry.reference}</span>
-                          <span class="scripture-count">
-                            {entry.questionCount === 1
-                              ? "1 question"
-                              : `${entry.questionCount} questions`}
-                          </span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                  <p class="scripture-back-top">
-                    <a href="#scripture-index-top">Back to top</a>
-                  </p>
-                </section>
-              ))}
-            </div>
-          </div>
-        </>
-      ) : (
-        <p>
-          <em>No scripture references are indexed yet.</em>
-        </p>
-      )
-    }
+        </div>
+      </>
+    ) : (
+      <p>
+        <em>No scripture references are indexed yet.</em>
+      </p>
+    )}
   </section>
 
   <script type="module" is:inline>

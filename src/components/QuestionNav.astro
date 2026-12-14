@@ -24,42 +24,32 @@ const navLabel = isTop ? "Question navigation" : "Question pagination";
 ---
 
 <nav class={navClass} aria-label={navLabel}>
-  {
-    prevHref ? (
-      <a class="question-top-link prev" href={prevHref}>
-        Prev
-      </a>
-    ) : (
-      <span aria-hidden="true" class="question-top-link placeholder" />
-    )
-  }
+  {prevHref ? (
+    <a class="question-top-link prev" href={prevHref}> Prev </a>
+  ) : (
+    <span aria-hidden="true" class="question-top-link placeholder" />
+  )}
 
-  {
-    isTop ? (
-      <>
-        <a class="question-top-link random-link" href="/random">
-          {randomLabel}
-        </a>
-        <div class="question-top-search">
-          <InlineSearchBox
-            id={searchId}
-            label="Search for another question"
-            placeholder="Search other questions..."
-          />
-        </div>
-      </>
-    ) : null
-  }
-
-  {
-    nextHref ? (
-      <a class="question-top-link next" href={nextHref}>
-        Next
+  {isTop ? (
+    <>
+      <a class="question-top-link random-link" href="/random">
+        {randomLabel}
       </a>
-    ) : (
-      <span aria-hidden="true" class="question-top-link placeholder" />
-    )
-  }
+      <div class="question-top-search">
+        <InlineSearchBox
+          id={searchId}
+          label="Search for another question"
+          placeholder="Search other questions..."
+        />
+      </div>
+    </>
+  ) : null}
+
+  {nextHref ? (
+    <a class="question-top-link next" href={nextHref}> Next </a>
+  ) : (
+    <span aria-hidden="true" class="question-top-link placeholder" />
+  )}
 </nav>
 
 <style is:global>

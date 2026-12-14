@@ -32,105 +32,78 @@ const first = cards[0];
   <div class="qf">
     <div class="qf-row" role="group" aria-label="Look">
       <button type="button" class="qf-chip" data-look="mixed" aria-pressed="true">Mixed</button>
-      {
-        TONES.map((t) => (
-          <button type="button" class="qf-chip" data-look={t} aria-pressed="false">
-            {TONE_LABELS[t]}
-          </button>
-        ))
-      }
+      {TONES.map((t) => <button type="button" class="qf-chip" data-look={t} aria-pressed="false">
+        {TONE_LABELS[t]}
+      </button>)}
     </div>
     <details class="qf-more">
       <summary class="qf-chip">Filter<span class="qf-active"></span></summary>
       <div class="qf-panel">
-        {
-          data.topics.length > 0 && (
-            <>
-              {/* Phones: topics as a list (the chips took several rows); wider screens: chips. */}
-              <label class="qf-select qf-topic-select">
-                <span>{label}</span>
-                <select data-topic-select>
-                  <option value="">All</option>
-                  {data.topics.map((t) => (
-                    <option value={t.id}>
-                      {t.name} ({t.n})
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <div class="qf-row qf-topic-chips" role="group" aria-label={label}>
-                <button type="button" class="qf-chip" data-topic="" aria-pressed="true">
-                  All
-                </button>
-                {data.topics.map((t) => (
-                  <button type="button" class="qf-chip" data-topic={t.id} aria-pressed="false">
-                    {t.name}
-                  </button>
-                ))}
-              </div>
-            </>
-          )
-        }
-        <div class="qf-row qf-words" role="group" aria-label="Keyword">
-          {
-            data.keywords.map((k) => (
-              <button
-                type="button"
-                class="qf-word"
-                data-word={k.word}
-                aria-pressed="false"
-                style={`font-size:${size(k.n)}rem`}
-              >
-                {k.word}
-              </button>
-            ))
-          }
-        </div>
-        {
-          books.length > 0 && (
-            <label class="qf-select">
-              <span>Scripture</span>
-              <select data-book>
-                <option value="">All books</option>
-                {books.map((b) => (
-                  <option value={b.name}>
-                    {b.name} ({b.n})
-                  </option>
-                ))}
+        {data.topics.length > 0 && (
+          <>
+            {/* Phones: topics as a list (the chips took several rows); wider screens: chips. */}
+            <label class="qf-select qf-topic-select">
+              <span>{label}</span>
+              <select data-topic-select>
+                <option value="">All</option>
+                {data.topics.map((t) => <option value={t.id}>{t.name} ({t.n})</option>)}
               </select>
             </label>
-          )
-        }
+            <div class="qf-row qf-topic-chips" role="group" aria-label={label}>
+              <button type="button" class="qf-chip" data-topic="" aria-pressed="true">All</button>
+              {data.topics.map((t) => <button
+                type="button"
+                class="qf-chip"
+                data-topic={t.id}
+                aria-pressed="false"
+              >
+                {t.name}
+              </button>)}
+            </div>
+          </>
+        )}
+        <div class="qf-row qf-words" role="group" aria-label="Keyword">
+          {data.keywords.map((k) => <button
+            type="button"
+            class="qf-word"
+            data-word={k.word}
+            aria-pressed="false"
+            style={`font-size:${size(k.n)}rem`}
+          >
+            {k.word}
+          </button>)}
+        </div>
+        {books.length > 0 && <label class="qf-select">
+          <span>Scripture</span>
+          <select data-book>
+            <option value="">All books</option>
+            {books.map((b) => <option value={b.name}>{b.name} ({b.n})</option>)}
+          </select>
+        </label>}
       </div>
     </details>
   </div>
 
-  {
-    /* Each card carries only its slug, first look, topics, keyword chips and Scripture books; the
-      script builds image addresses from data-base (page weight: catechize.ing has 600+ cards). */
-  }
+  {/* Each card carries only its slug, first look, topics, keyword chips and Scripture books; the
+      script builds image addresses from data-base (page weight: catechize.ing has 600+ cards). */}
   <ul class="quote-grid" data-base={QUOTE_IMAGE_BASE}>
-    {
-      cards.map((c) => (
-        <li
-          data-slug={c.slug}
-          data-tone={defaultTone(c.id)}
-          data-topics={c.topics.join("|")}
-          data-words={c.words.join("|")}
-          data-books={c.books.join("|")}
-        >
-          <a href={`/quotes/${c.slug}`}>
-            <img
-              src={quoteImage(c.slug, defaultTone(c.id), true)}
-              alt={c.question}
-              width="480"
-              height="480"
-              loading="lazy"
-            />
-          </a>
-        </li>
-      ))
-    }
+    {cards.map((c) => <li
+      data-slug={c.slug}
+      data-tone={defaultTone(c.id)}
+      data-topics={c.topics.join("|")}
+      data-words={c.words.join("|")}
+      data-books={c.books.join("|")}
+    >
+      <a href={`/quotes/${c.slug}`}>
+        <img
+          src={quoteImage(c.slug, defaultTone(c.id), true)}
+          alt={c.question}
+          width="480"
+          height="480"
+          loading="lazy"
+        />
+      </a>
+    </li>)}
   </ul>
   <p class="qf-none" hidden>
     No images match. <button type="button" class="qf-clear">Clear filters</button>

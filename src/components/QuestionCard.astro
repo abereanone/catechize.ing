@@ -57,9 +57,7 @@ const urls = Object.fromEntries(
   data-tone={tone}
   {...Object.fromEntries(Object.entries(urls).map(([k, v]) => [`data-${k.toLowerCase()}`, v]))}
 >
-  {
-    /* The small version paints at once as the background; the full one covers it when it arrives. */
-  }
+  {/* The small version paints at once as the background; the full one covers it when it arrives. */}
   <img
     class="share-card-image"
     src={quoteImage(slug, tone)}
@@ -72,18 +70,14 @@ const urls = Object.fromEntries(
     style={`background-image:url('${quoteImage(slug, tone, true)}')`}
   />
   <div class="share-card-tones" role="group" aria-label="Look">
-    {
-      TONES.map((t) => (
-        <button
-          type="button"
-          class="share-card-tone"
-          data-tone={t}
-          aria-pressed={t === tone ? "true" : "false"}
-        >
-          {TONE_LABELS[t]}
-        </button>
-      ))
-    }
+    {TONES.map((t) => <button
+      type="button"
+      class="share-card-tone"
+      data-tone={t}
+      aria-pressed={t === tone ? "true" : "false"}
+    >
+      {TONE_LABELS[t]}
+    </button>)}
   </div>
   <figcaption class="share-card-actions">
     <button type="button" class="share-card-button" data-card-share data-card-text={title}>
@@ -98,21 +92,19 @@ const urls = Object.fromEntries(
       Download
     </a>
     <p class="share-card-social" aria-label="Share a link">
-      {
-        shareLinks.map(([name, key, tpl]) => (
-          <a
-            class={`share-net share-${key}`}
-            href={fill(tpl)}
-            data-share-link={tpl}
-            target={tpl.startsWith("mailto") ? undefined : "_blank"}
-            rel="noopener"
-            data-no-go
-            aria-label={`Share on ${name}`}
-            title={name}
-            set:html={ICONS[key]}
-          />
-        ))
-      }
+      {shareLinks.map(([name, key, tpl]) => (
+        <a
+          class={`share-net share-${key}`}
+          href={fill(tpl)}
+          data-share-link={tpl}
+          target={tpl.startsWith("mailto") ? undefined : "_blank"}
+          rel="noopener"
+          data-no-go
+          aria-label={`Share on ${name}`}
+          title={name}
+          set:html={ICONS[key]}
+        />
+      ))}
       <button
         type="button"
         class="share-net share-link"

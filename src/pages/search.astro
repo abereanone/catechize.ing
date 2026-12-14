@@ -28,9 +28,8 @@ const authorOptions = authors.map((author) => ({ id: author.id, name: author.nam
       <h1>Search</h1>
       <p>Find questions, answers, and related resources across {siteName}.</p>
       <p class="search-scripture-note">
-        To search the Scripture Index, <a href="/scriptures"
-          ><span data-scripture-action>click/tap</span> here</a
-        >.
+        To search the Scripture Index,
+        <a href="/scriptures"><span data-scripture-action>click/tap</span> here</a>.
       </p>
     </header>
 
@@ -47,20 +46,14 @@ const authorOptions = authors.map((author) => ({ id: author.id, name: author.nam
       <button type="submit">Search</button>
     </form>
 
-    {
-      authors.length ? (
-        <div class="author-filter" data-author-filter>
-          <button type="button" class="author-pill is-active" data-author="">
-            All authors
-          </button>
-          {authors.map((author) => (
-            <button type="button" class="author-pill" data-author={author.id}>
-              {author.name}
-            </button>
-          ))}
-        </div>
-      ) : null
-    }
+    {authors.length ? (
+      <div class="author-filter" data-author-filter>
+        <button type="button" class="author-pill is-active" data-author="">All authors</button>
+        {authors.map((author) => <button type="button" class="author-pill" data-author={author.id}>
+          {author.name}
+        </button>)}
+      </div>
+    ) : null}
 
     <div id="search-meta" class="search-meta" aria-live="polite">
       Type a phrase to begin searching.

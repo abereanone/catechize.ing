@@ -26,48 +26,42 @@ const description = credit
       <h1 class="page-title">{title}</h1>
     </section>
 
-    {
-      enabled && entries.length ? (
-        <Fragment>
-          <p class="listen-intro">
-            {credit ? (
-              <Fragment>
-                <em>{credit.title}</em> by {credit.author} — {entries.length} tracks,{" "}
-                {formatTotalDuration(totalSeconds)}.
-              </Fragment>
-            ) : (
-              <Fragment>
-                {entries.length} tracks, {formatTotalDuration(totalSeconds)}.
-              </Fragment>
-            )}
-          </p>
+    {enabled && entries.length ? (
+      <Fragment>
+        <p class="listen-intro">
+          {credit ? (
+            <Fragment>
+              <em>{credit.title}</em> by {credit.author} — {entries.length} tracks,{" "}
+              {formatTotalDuration(totalSeconds)}.
+            </Fragment>
+          ) : (
+            <Fragment> {entries.length} tracks, {formatTotalDuration(totalSeconds)}. </Fragment>
+          )}
+        </p>
 
-          <ol class="listen-list">
-            {entries.map(({ question, track }) => (
-              <li class="listen-item">
-                <div class="listen-item-head">
-                  <a class="listen-item-title" href={`/questions/${question.slug}`}>
-                    <span class="listen-item-id">#{question.id}</span>
-                    {question.title}
-                  </a>
-                  <span class="listen-item-duration">{formatDuration(track.duration)}</span>
-                </div>
-                <audio class="listen-item-player" controls preload="none" src={track.src} />
-                <a
-                  class="listen-item-download"
-                  href={track.downloadHref}
-                  download={track.downloadFilename}
-                >
-                  Download
-                </a>
-              </li>
-            ))}
-          </ol>
-        </Fragment>
-      ) : (
-        <p class="listen-intro">Recordings are not available yet.</p>
-      )
-    }
+        <ol class="listen-list">
+          {entries.map(({ question, track }) => <li class="listen-item">
+            <div class="listen-item-head">
+              <a class="listen-item-title" href={`/questions/${question.slug}`}>
+                <span class="listen-item-id">#{question.id}</span>
+                {question.title}
+              </a>
+              <span class="listen-item-duration">{formatDuration(track.duration)}</span>
+            </div>
+            <audio class="listen-item-player" controls preload="none" src={track.src} />
+            <a
+              class="listen-item-download"
+              href={track.downloadHref}
+              download={track.downloadFilename}
+            >
+              Download
+            </a>
+          </li>)}
+        </ol>
+      </Fragment>
+    ) : (
+      <p class="listen-intro">Recordings are not available yet.</p>
+    )}
   </article>
 </Main>
 

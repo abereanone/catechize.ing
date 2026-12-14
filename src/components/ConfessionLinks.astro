@@ -20,48 +20,40 @@ const { slug } = Astro.props;
 const entries: ConfessionEntry[] = getConfessionLinks(slug);
 ---
 
-{
-  entries.length > 0 && (
-    <section class="confession-links">
-      <h2>In the confessions</h2>
+{entries.length > 0 && <section class="confession-links">
+  <h2>In the confessions</h2>
 
-      <ul class="confession-list">
-        {entries.map((entry) => (
-          <li class="confession-entry" data-confidence={entry.confidence}>
-            <p class="confession-name">
-              <a href={entry.confessionUrl}>{entry.confession}</a>
-              {entry.confidence === "medium" && <span class="hint">suggested</span>}
-            </p>
+  <ul class="confession-list">
+    {entries.map((entry) => <li class="confession-entry" data-confidence={entry.confidence}>
+      <p class="confession-name">
+        <a href={entry.confessionUrl}>{entry.confession}</a>
+        {entry.confidence === "medium" && <span class="hint">suggested</span>}
+      </p>
 
-            {entry.links.length > 0 ? (
-              <ul class="paragraph-list">
-                {entry.links.map((link) => (
-                  <li>
-                    <a class="paragraph" href={link.url}>
-                      <span class="citation">{link.citation}</span>
-                      <span class="chapter-title">{link.title}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p class="no-counterpart">
-                No paragraph here answers this question
-                {entry.elsewhere && (
-                  <>
-                    {" — but "}
-                    <strong>{`${entry.elsewhere.doc} ${entry.elsewhere.refs.join(", ")}`}</strong>
-                    {" does."}
-                  </>
-                )}
-              </p>
-            )}
-          </li>
-        ))}
-      </ul>
-    </section>
-  )
-}
+      {entry.links.length > 0 ? (
+        <ul class="paragraph-list">
+          {entry.links.map((link) => <li>
+            <a class="paragraph" href={link.url}>
+              <span class="citation">{link.citation}</span>
+              <span class="chapter-title">{link.title}</span>
+            </a>
+          </li>)}
+        </ul>
+      ) : (
+        <p class="no-counterpart">
+          No paragraph here answers this question
+          {entry.elsewhere && (
+            <>
+              {" — but "}
+              <strong>{`${entry.elsewhere.doc} ${entry.elsewhere.refs.join(", ")}`}</strong>
+              {" does."}
+            </>
+          )}
+        </p>
+      )}
+    </li>)}
+  </ul>
+</section>}
 
 <style>
   .confession-links {

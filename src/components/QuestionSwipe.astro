@@ -12,29 +12,25 @@ interface Props {
 const { prevHref = null, nextHref = null } = Astro.props;
 ---
 
-{
-  prevHref ? (
-    <a
-      href={prevHref}
-      class="question-swipe-arrow prev"
-      data-swipe-prev
-      aria-label="Previous question"
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M15 5l-7 7 7 7" />
-      </svg>
-    </a>
-  ) : null
-}
-{
-  nextHref ? (
-    <a href={nextHref} class="question-swipe-arrow next" data-swipe-next aria-label="Next question">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M9 5l7 7-7 7" />
-      </svg>
-    </a>
-  ) : null
-}
+{prevHref ? (
+  <a
+    href={prevHref}
+    class="question-swipe-arrow prev"
+    data-swipe-prev
+    aria-label="Previous question"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M15 5l-7 7 7 7" />
+    </svg>
+  </a>
+) : null}
+{nextHref ? (
+  <a href={nextHref} class="question-swipe-arrow next" data-swipe-next aria-label="Next question">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M9 5l7 7-7 7" />
+    </svg>
+  </a>
+) : null}
 
 <script>
   // A clearly sideways swipe follows the matching arrow. Left alone: swipes from

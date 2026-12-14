@@ -14,56 +14,52 @@ const track = getAudioTrack(question);
 const credit = siteSettings.audioCredit;
 ---
 
-{
-  track ? (
-    <section
-      class="question-audio"
-      aria-label="Sung version of this answer"
-      data-question-audio
-      data-next-href={nextHref ?? undefined}
+{track ? (
+  <section
+    class="question-audio"
+    aria-label="Sung version of this answer"
+    data-question-audio
+    data-next-href={nextHref ?? undefined}
+  >
+    <div class="question-audio-head">
+      <span class="question-audio-label">Sing it</span>
+      <span class="question-audio-duration">{formatDuration(track.duration)}</span>
+    </div>
+
+    {/* preload="none" keeps this off the critical path: no bytes move until play. */}
+    <audio
+      class="question-audio-player"
+      controls
+      preload="none"
+      src={track.src}
+      data-question-audio-player
     >
-      <div class="question-audio-head">
-        <span class="question-audio-label">Sing it</span>
-        <span class="question-audio-duration">{formatDuration(track.duration)}</span>
-      </div>
+      <a href={track.src}>Download the recording</a>
+    </audio>
 
-      {/* preload="none" keeps this off the critical path: no bytes move until play. */}
-      <audio
-        class="question-audio-player"
-        controls
-        preload="none"
-        src={track.src}
-        data-question-audio-player
+    <button type="button" class="question-audio-resume" data-question-audio-resume hidden>
+      ▶ Keep listening
+    </button>
+
+    <div class="question-audio-foot">
+      <label class="question-audio-continuous">
+        <input type="checkbox" data-question-audio-continuous />
+        Continuous play
+      </label>
+      <a
+        class="question-audio-download"
+        href={track.downloadHref}
+        download={track.downloadFilename}
       >
-        <a href={track.src}>Download the recording</a>
-      </audio>
+        Download
+      </a>
+    </div>
 
-      <button type="button" class="question-audio-resume" data-question-audio-resume hidden>
-        ▶ Keep listening
-      </button>
-
-      <div class="question-audio-foot">
-        <label class="question-audio-continuous">
-          <input type="checkbox" data-question-audio-continuous />
-          Continuous play
-        </label>
-        <a
-          class="question-audio-download"
-          href={track.downloadHref}
-          download={track.downloadFilename}
-        >
-          Download
-        </a>
-      </div>
-
-      {credit ? (
-        <p class="question-audio-credit">
-          From <em>{credit.title}</em> by {credit.author}
-        </p>
-      ) : null}
-    </section>
-  ) : null
-}
+    {credit ? (
+      <p class="question-audio-credit">From <em>{credit.title}</em> by {credit.author}</p>
+    ) : null}
+  </section>
+) : null}
 
 <script>
   // Continuous play: off by default, remembered on this device. When a track

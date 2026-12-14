@@ -27,14 +27,12 @@ const siteName = siteSettings.branding.siteName;
       </ul>
     </nav>
 
-    {
-      randomQuestions.length ? (
-        <section aria-labelledby="random-questions-title">
-          <h2 id="random-questions-title">Random questions</h2>
-          <QuestionList questions={randomQuestions} />
-        </section>
-      ) : null
-    }
+    {randomQuestions.length ? (
+      <section aria-labelledby="random-questions-title">
+        <h2 id="random-questions-title">Random questions</h2>
+        <QuestionList questions={randomQuestions} />
+      </section>
+    ) : null}
   </section>
 </Main>
 

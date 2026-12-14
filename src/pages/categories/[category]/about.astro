@@ -39,25 +39,21 @@ const siteName = siteSettings.branding.siteName;
       <a href={`/categories/${activeCategory.id}`}>Back to {activeCategory.name}</a>
     </p>
 
-    {
-      paragraphs.length ? (
-        paragraphs.map((paragraph) => <p>{paragraph}</p>)
-      ) : (
-        <p>
-          <em>About text for this catechism has not been added yet.</em>
-        </p>
-      )
-    }
+    {paragraphs.length ? (
+      paragraphs.map((paragraph) => <p>{paragraph}</p>)
+    ) : (
+      <p>
+        <em>About text for this catechism has not been added yet.</em>
+      </p>
+    )}
 
-    {
-      aboutEntry?.sourceUrl ? (
-        <p>
-          Source:{" "}
-          <a href={aboutEntry.sourceUrl} target="_blank" rel="noopener noreferrer">
-            {aboutEntry.sourceUrl}
-          </a>
-        </p>
-      ) : null
-    }
+    {aboutEntry?.sourceUrl ? (
+      <p>
+        Source:{" "}
+        <a href={aboutEntry.sourceUrl} target="_blank" rel="noopener noreferrer">
+          {aboutEntry.sourceUrl}
+        </a>
+      </p>
+    ) : null}
   </article>
 </Main>
