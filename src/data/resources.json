@@ -38,10 +38,10 @@
   {
     "id": "usa",
     "logo": "/images/resources/usa.png",
-    "name": "United States Catechism",
+    "name": "A Patriot's Catechism",
     "url": "https://usa.catechize.ing/",
     "title": "Website",
-    "bio": "Free USA catechism for kids and adults!",
+    "bio": "Questions and answers about the United States Constitution.",
     "sortOrder": 20
   },
   {
@@ -77,7 +77,7 @@
     "name": "Reformed Confessions",
     "url": "https://confess.catechize.ing/",
     "title": "Website",
-    "bio": "Historic confessions, indexed by scripture!",
+    "bio": "Easily read, study and compare reformed confessions, reverse lookup scripture, and read the Bible online for FREE.",
     "sortOrder": 35
   },
   {
