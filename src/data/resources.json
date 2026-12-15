@@ -97,5 +97,14 @@
     "title": "Website",
     "bio": "My friend Conley's website that provided most of the data for this one. :)",
     "sortOrder": 200
+  },
+  {
+    "id": "abolition",
+    "logo": "/images/resources/abolition.png",
+    "name": "abolition.ing",
+    "url": "https://abolition.ing/",
+    "title": "Site",
+    "bio": "Questions and answers on abolishing abortion.",
+    "sortOrder": 24
   }
 ]
