@@ -28,7 +28,7 @@ const chapterUrl = `https://confess.catechize.ing/bible/${entry.bookCode}/${chap
 <Main title={`${entry.reference} | ${siteName}`}>
   <section class="card-panel scripture-page">
     <section class="scripture-verse card-panel" data-scripture-verse data-reference-key={entry.key}>
-      <h2>{entry.reference}</h2>
+      <h1>{entry.reference}</h1>
       {canPreviewVerse ? (
         <p class="scripture-verse-body" data-scripture-verse-body>Loading verse text…</p>
       ) : (
@@ -74,9 +74,20 @@ const chapterUrl = `https://confess.catechize.ing/bible/${entry.bookCode}/${chap
       background: var(--surface-highlight);
     }
 
-    .scripture-verse h2,
+    .scripture-verse h1,
     .scripture-verse-body {
       margin: 0;
+    }
+
+    /* The page's main heading, kept at the h2 size. */
+    .scripture-verse h1 {
+      font-size: 1.5em;
+    }
+
+    @media (max-width: 768px) {
+      .scripture-verse h1 {
+        font-size: 1.3rem;
+      }
     }
 
     .scripture-verse-body {

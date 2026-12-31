@@ -38,6 +38,7 @@ const siteName = siteSettings.branding.siteName;
     imageAlt: `${card.question} ${card.answer}`,
   }}
 >
+  <h1 class="sr-only">{card.question}</h1>
   <QuestionSwipe prevHref={`/quotes/${prev}`} nextHref={`/quotes/${next}`} />
   <QuestionCard
     slug={card.slug}
@@ -77,6 +78,17 @@ const siteName = siteSettings.branding.siteName;
 </script>
 
 <style>
+  /* The card is a picture, so the page's heading is for screen readers and search. */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
   .quote-links {
     display: flex;
     flex-wrap: wrap;
